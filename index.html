@@ -60,14 +60,18 @@ h2{font-size:clamp(1.9rem,3.2vw,2.6rem)}
 .vt{background:#8ee6ae}.mw{background:#9db9ff}.vb{background:#ffd166}.ce{background:#2a1f4f;color:#fff}.ce .go{background:#fff;color:#17141c}.cu{background:#ffa27a}
 .story{grid-column:span 12;background:#fff;border:2px solid #17141c;display:grid;grid-template-columns:4fr 7fr;gap:40px;padding:44px}
 .story p{font-size:1.2rem;margin-bottom:16px;max-width:60ch}
+.tagplus{background:#d9c8ff;grid-template-columns:1fr 1fr;align-items:center}.tagplus figure{margin-top:24px}.tagplus img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:16px;box-shadow:0 10px 30px -14px #0006}.tagplus figcaption{margin-top:10px;font-size:13px;opacity:.7}.sec{grid-column:span 12;padding:48px 8px 4px;scroll-margin-top:8px}.sec p{font-size:1.2rem;margin-top:12px;max-width:60ch}
+.p h3,.story h3{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+.story h3 small{display:block;font-size:1rem;letter-spacing:0;margin-top:14px;opacity:.7}.story p:last-child{margin-bottom:0}.story{align-items:center}
 .like{grid-column:span 3;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .like span{font-size:44px;line-height:1}
 .like h3{font-size:1.45rem;margin-bottom:6px}
 footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:32px 8px 16px}
 footer span{margin-right:auto}
-@media(max-width:960px){.hero,.hello,.s7,.s5{grid-column:span 12}.like{grid-column:span 6}.story{grid-template-columns:1fr;gap:20px}.hello{min-height:300px}}
-@media(max-width:620px){body{padding:10px}.grid{gap:10px}.tile{padding:24px;border-radius:22px}.p{padding-bottom:0}.s6{grid-column:span 12}.hero{min-height:420px}.hero nav{gap:6px;flex-wrap:nowrap}.hero .pill{padding:6px 12px;font-size:14px}.theme{flex:none;width:36px;height:36px}.story{padding:26px}}
+@media(max-width:960px){.hero,.hello,.s7,.s5{grid-column:span 12}.like{grid-column:span 6}.story,.tagplus{grid-template-columns:1fr;gap:20px}.hello{min-height:300px}}
+@media(max-width:620px){.sec{padding:32px 6px 2px}body{padding:10px}.grid{gap:10px}.tile{padding:24px;border-radius:22px}.p{padding-bottom:0}.s6{grid-column:span 12}.hero{min-height:420px}.hero nav{gap:6px;flex-wrap:nowrap}.hero .pill{padding:6px 12px;font-size:14px}.theme{flex:none;width:36px;height:36px}.story{padding:26px}}
 @media(max-width:420px){.hero nav{gap:4px}.hero .tile,.hero{padding-left:18px;padding-right:18px}.hero .pill{padding:6px 9px;font-size:13px}.like{grid-column:span 12;min-height:0}}
+@media(max-width:360px){.hero nav{gap:3px}.hero .pill{padding:5px 7px;font-size:12px}.theme{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .theme{margin-left:auto;width:42px;height:42px;padding:0;background:none;color:inherit;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 .theme:hover{background:#17141c;border-color:#17141c;color:#fff}
@@ -88,11 +92,12 @@ footer span{margin-right:auto}
 :root[data-theme=dark] .vb{--a:#ffd166;background:#2e240d}
 :root[data-theme=dark] .ce{--a:#c4b0ff;background:#221a40}
 :root[data-theme=dark] .cu{--a:#ffa27a;background:#331b12}
-:root[data-theme=dark] .p h2,:root[data-theme=dark] .p small,:root[data-theme=dark] .like h3{color:var(--a)}
+:root[data-theme=dark] .p h3,:root[data-theme=dark] .p small,:root[data-theme=dark] .like h3{color:var(--a)}
 :root[data-theme=dark] .p small{opacity:.85}
 :root[data-theme=dark] .p .go,:root[data-theme=dark] .ce .go{background:var(--a);color:#0f0d13}
 :root[data-theme=dark] .shot img{border:1px solid #ffffff26;border-bottom:0;box-shadow:0 -10px 34px -12px #000}
 :root[data-theme=dark] .story{background:#17141e;border:1px solid #34303f}
+:root[data-theme=dark] .tagplus{background:#261c3f;border-color:#3d3160}:root[data-theme=dark] .tagplus h3{color:#c4b0ff}
 :root[data-theme=dark] .pill:hover{background:#f4f1f8;border-color:#f4f1f8;color:#0f0d13}
 :root[data-theme=dark] .theme:hover{background:#f4f1f8;border-color:#f4f1f8;color:#0f0d13}
 </style>
@@ -101,7 +106,7 @@ footer span{margin-right:auto}
 <div class="page">
 <main class="grid">
   <header class="tile hero">
-    <nav aria-label="Main"><a class="pill" href="#projects">Projects</a><a class="pill" href="#about">About</a><a class="pill" href="https://github.com/bbarbosa85">GitHub</a><button class="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button></nav>
+    <nav aria-label="Main"><a class="pill" href="#toybox">Toy box</a><a class="pill" href="#off">About</a><a class="pill" href="#road">Road</a><a class="pill" href="https://github.com/bbarbosa85">GitHub</a><button class="theme" type="button" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button></nav>
     <div><h1>I make things<br>for fun and<br>for keeps.</h1><p>I'm Bruno. This is my toy box: some useful, some nerdy, all built with love.</p></div>
   </header>
   <div class="tile hello"><div class="b" aria-hidden="true">B</div>
@@ -109,46 +114,66 @@ footer span{margin-right:auto}
     <p>Brazilian, living in Rochester, Minnesota. Developer by day, tinkerer after hours.</p>
   </div>
 
-  <a class="tile p s7 vt" id="projects" href="https://voicetodoer.batora.net/">
-    <div class="head"><h2>VoiceTodoer</h2><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+  <div class="sec" id="toybox"><h2>The toy box</h2></div>
+  <a class="tile p s7 vt" href="https://voicetodoer.batora.net/">
+    <div class="head"><h3>VoiceTodoer</h3><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
     <p>Say it, and it's on your list. Voice to tasks, fully offline, right in your Mac's menu bar.</p><small>MAC APP</small>
     <div class="shot"><img src="assets/previews/voicetodoer.jpg" alt=""></div>
   </a>
   <a class="tile p s5 mw" href="https://mwm.batora.net/">
-    <div class="head"><h2>MWM</h2><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-    <p>Every window exactly where you want it, without touching the mouse. Free and open source.</p><small>MAC APP</small>
+    <div class="head"><h3>MWM</h3><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    <p>Every window, one shortcut away. Snap it into place without touching the mouse. Free and open source.</p><small>MAC APP</small>
     <div class="shot"><img src="assets/previews/mwm.jpg" alt=""></div>
   </a>
   <a class="tile p s6 vb" href="https://volleyball-positioning-pi.vercel.app/">
-    <div class="head"><h2>Volley<br>Defense</h2><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    <div class="head"><h3>Volley<br>Defense</h3><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
     <p>Plan your coed 6v6 defense before the other team serves.</p><small>WEB APP</small>
     <div class="shot"><img src="assets/previews/volleyball.jpg" alt="" loading="lazy"></div>
   </a>
   <a class="tile p s6 ce" href="https://bbarbosa85.github.io/GDS-RPG-site/">
-    <div class="head"><h2>Cinzas de<br>Eryndor</h2><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    <div class="head"><h3>Cinzas de<br>Eryndor</h3><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
     <p>A tactical RPG with ten heroes and nine kingdoms, designed in the open.</p><small>GAME · IN PROGRESS · PT-BR</small>
     <div class="shot"><img src="assets/previews/eryndor.jpg" alt="" loading="lazy"></div>
   </a>
   <!-- Hidden for now. To restore, uncomment and set the two tiles above back to s4.
   <a class="tile p s4 cu" href="https://www.chegueiusa.com/">
-    <div class="head"><h2>Cheguei<br>USA</h2><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    <div class="head"><h3>Cheguei<br>USA</h3><span class="go" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
     <p>Notes for Brazilians moving to the US, with Bia Oyarzabal.</p><small>BLOG · PT-BR</small>
     <div class="shot"><img src="assets/previews/cheguei-cover.jpg" alt="" loading="lazy"></div>
   </a>
   -->
 
-  <section class="tile story" id="about">
-    <h2>The short version of a long road</h2>
-    <div>
-      <p>I started with billing software for an internet provider, then co-founded TagPlus, an ERP for small businesses in Brazil, and stayed with it for eleven years.</p>
-      <p>Since 2020 I've been consulting for some very big companies (the kind of consultant that writes and reviews code), where “just one small button” is never just one small button. Frontend, UX engineering and software products are my happy place.</p>
-      <p>After hours I build whatever is bugging me or whatever I can't stop imagining.</p>
-    </div>
-  </section>
+  <div class="sec" id="off"><h2>Off the clock</h2><p>After hours I build whatever is bugging me or whatever I can't stop imagining.</p></div>
   <div class="tile like vt"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><div><h3>Keyboard tricks</h3><p>If there's a shortcut, I want it.</p></div></div>
   <div class="tile like vb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 12c0-4 2-7.500 5-8.500M12 12c3.500 2 7.500 2.200 9.400.5M12 12c-3.500 2-5.500 5.500-5 8.500M12 7.500C8.500 6 5 6.500 3.500 8.500M16 14.500c-.5 3.500-3 6-6 6.800M8 10c-3 2.500-4.500 5.500-3.800 8"/></svg><div><h3>Coed volleyball</h3><p>Defense is a team sport.</p></div></div>
   <div class="tile like mw"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20ZM9 4v13.500M15 6.500V20"/></svg><div><h3>Making worlds</h3><p>Maps first, dragons later.</p></div></div>
   <div class="tile like cu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8.500 11v5M15.500 11v5"/></svg><div><h3>Helping newcomers</h3><p>Moving countries is easier with notes.</p></div></div>
+  <div class="sec" id="road"><h2>The long road</h2></div>
+  <section class="tile story">
+    <h3>First stop<small>2005 – 2007</small></h3>
+    <div>
+      <p>It all started with billing and network-monitoring software for an internet provider.</p>
+    </div>
+  </section>
+  <section class="tile story tagplus">
+    <div>
+      <h3>The TagPlus years<small>2009 – 2020</small></h3>
+      <figure>
+        <a href="https://www.tagplus.com.br/"><img src="assets/previews/tagplus.jpg" alt="TagPlus website home page" loading="lazy"></a>
+        <figcaption>TagPlus today, in Portuguese</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p>Most of my career so far lives here. I co-founded <a href="https://www.tagplus.com.br/">TagPlus</a>, an ERP for small businesses in Brazil, and spent eleven years wearing most of the hats.</p>
+      <p>I built design systems and dashboards, led a dev team of up to 17, and cooked up internal tools for HR, sales and whatever else the day threw at us. The product has now served more than 60,000 businesses.</p>
+    </div>
+  </section>
+  <section class="tile story">
+    <h3>The big leagues<small>2020 – today</small></h3>
+    <div>
+      <p>I've been consulting for some very big companies (the kind of consultant that writes and reviews code), where “just one small button” is never just one small button. Frontend, UX engineering and software products are my happy place.</p>
+    </div>
+  </section>
 </main>
 <footer><span>© 2026 Bruno Barbosa</span><a class="pill" href="https://github.com/bbarbosa85">GitHub</a><a class="pill" href="https://www.linkedin.com/in/bbarbosa85">LinkedIn</a></footer>
 </div>
